@@ -57,7 +57,7 @@ Pizzára közvetlen összehasonlító mérés nincs sem a lisztekre, sem a kemé
 3. Lisztek, keményítők, bambuszrost (ha van), só; hozzá a gél, az élesztős víz, végül az olaj. 15 perc pihenő.
 4. 290 g-os golyók, sütőpapíron olajos ujjal 30 cm-re, középen vékony, 1,5–2 cm-es perem.
 5. 60–90 perc kelesztés; a sütő 250 °C-ra, legalább 45 percig, kővel vagy acéllappal.
-6. Közepét megszurkálni, 6–8 perc elősütés feltét nélkül.
+6. Közepét megszurkálni, 2 perc elősütés feltét nélkül (a pék gyakorlata; korábban 6–8 perc).
 7. Feltéttel 8–10 perc a legmagasabb fokozaton.
 
 ## Validálás (2026-10, netes források)

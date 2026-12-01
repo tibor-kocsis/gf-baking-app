@@ -46,9 +46,21 @@ const BAMBOO_FIBER = 0.02;
 // decomposed into the flour, starch and psyllium totals, and only the flour +
 // starch part (95%) counts toward the batch base.
 
-const STYLE_FLOUR_SHARE = { sandwich: 0.65, rustic: 0.7, softRoll: 0.6, enrichedBun: 0.6 };
+// The soft roll and the hot dog bun sit at 50:50 for a lighter, airier crumb:
+// starch raises the volume and softens the crumb (in rice bread the volume peaked
+// near 47:53 flour : starch) at the cost of a paler crust and a blander taste.
+// The baker's call, as is the sandwich loaf at 60:40.
+const STYLE_FLOUR_SHARE = { sandwich: 0.6, rustic: 0.7, softRoll: 0.5, enrichedBun: 0.5 };
 const FLOUR_SHARE_MIN = 0.6;
 const FLOUR_SHARE_MAX = 0.7;
+
+// The band the solver may move the split in. A style aiming below 60:40 takes
+// its own target as the floor, so the 50:50 styles do not drag the others down.
+function flourBand(style) {
+  return { min: Math.min(FLOUR_SHARE_MIN, STYLE_FLOUR_SHARE[style]), max: FLOUR_SHARE_MAX };
+}
+
+const ratioLabel = (share) => `${Math.round(share * 100)}:${100 - Math.round(share * 100)}`;
 
 // The style's flour : starch target as the baker reads it, e.g. "65 : 35".
 export function styleRatioLabel(style) {
@@ -470,6 +482,8 @@ export function calculateFlourMix(options) {
 
   const notes = [];
   const styleFlourShare = STYLE_FLOUR_SHARE[style];
+  const band = flourBand(style);
+  const bandLabel = `${ratioLabel(band.min)} – ${ratioLabel(band.max)}`;
 
   // Which starches end up in the blend at all - the unimix always brings tapioca.
   const effectiveStarches = starches.slice();
@@ -487,7 +501,7 @@ export function calculateFlourMix(options) {
     notes.push({ key: 'singleStarchPotato' });
   } else {
     flourShares = [];
-    for (let share = FLOUR_SHARE_MIN; share <= FLOUR_SHARE_MAX + EPS; share += 0.01) {
+    for (let share = band.min; share <= band.max + EPS; share += 0.01) {
       flourShares.push(Math.round(share * 100) / 100);
     }
   }
@@ -725,10 +739,10 @@ export function calculateFlourMix(options) {
   }
 
   const flourSharePct = Math.round((flourTotal / baseTotal) * 100);
-  if (starchTotal > 0 && (flourSharePct < 60 || flourSharePct > 70)) {
+  if (starchTotal > 0 && (flourSharePct < Math.round(band.min * 100) || flourSharePct > Math.round(band.max * 100))) {
     notes.push({
       key: 'ratioOutOfBand',
-      params: { flour: flourSharePct, starch: 100 - flourSharePct },
+      params: { flour: flourSharePct, starch: 100 - flourSharePct, band: bandLabel },
     });
   }
   if (psylliumWeak) notes.push({ key: 'psylliumWeak' });
@@ -854,8 +868,9 @@ export function calculateFlourMix(options) {
     flourPercent: Math.round((flourTotal / baseTotal) * 100),
     starchPercent: 100 - Math.round((flourTotal / baseTotal) * 100),
     inBand:
-      flourTotal / baseTotal >= FLOUR_SHARE_MIN - 0.005 &&
-      flourTotal / baseTotal <= FLOUR_SHARE_MAX + 0.005,
+      flourTotal / baseTotal >= band.min - 0.005 &&
+      flourTotal / baseTotal <= band.max + 0.005,
+    bandLabel,
     onStyleTarget: Math.abs(flourTotal / baseTotal - styleFlourShare) < 0.005,
     unimix: unimixWeight,
     weighed,

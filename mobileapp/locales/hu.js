@@ -365,7 +365,7 @@ export default {
       'Keverd össze a liszteket, a keményítőket, a bambuszrostot (ha van) és a sót. Add hozzá a gélt és az élesztős vizet, végül az olajat, és dolgozd simára. Letakarva pihentesd 15 percig.',
       'Oszd a tésztát pizzánként kb. 290 g-os darabokra. Sütőpapíron, olajos ujjal nyomd ki kb. 30 cm-esre: középen vékonyra, a szélén hagyj 1,5–2 cm-es vastagabb peremet, és azt ne nyomkodd le.',
       'Letakarva, meleg helyen keleszd 60–90 percig. Közben legalább 45 percig melegítsd elő a sütőt 250 °C-ra, kővel vagy acéllappal, ha van.',
-      'A közepét villával szurkáld meg, a peremet ne, és feltét nélkül süsd elő 6–8 percig.',
+      'A közepét villával szurkáld meg, a peremet ne, és feltét nélkül süsd elő 2 percig.',
       'Tedd rá a feltétet, és a legmagasabb fokozaton süsd készre 8–10 perc alatt, amíg a perem aranybarna.',
     ],
     pizza3: [

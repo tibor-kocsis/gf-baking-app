@@ -365,7 +365,7 @@ export default {
       'Mehle, Stärken, Bambusfaser (falls verwendet) und Salz mischen. Gel und Hefewasser, zuletzt das Öl zugeben und glatt arbeiten. Abgedeckt 15 Minuten ruhen lassen.',
       'Den Teig in Stücke von etwa 290 g pro Pizza teilen. Auf Backpapier mit geölten Fingern auf etwa 30 cm drücken: in der Mitte dünn, am Rand einen dickeren Rand von 1,5–2 cm lassen und nicht flach drücken.',
       'Abgedeckt an einem warmen Ort 60–90 Minuten gehen lassen. Inzwischen den Ofen mindestens 45 Minuten auf 250 °C vorheizen, mit Stein oder Stahl, falls vorhanden.',
-      'Die Mitte mit einer Gabel einstechen, den Rand nicht, und ohne Belag 6–8 Minuten vorbacken.',
+      'Die Mitte mit einer Gabel einstechen, den Rand nicht, und ohne Belag 2 Minuten vorbacken.',
       'Belegen und auf höchster Stufe 8–10 Minuten fertig backen, bis der Rand goldbraun ist.',
     ],
     pizza3: [

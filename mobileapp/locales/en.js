@@ -365,7 +365,7 @@ export default {
       'Mix the flours, starches, bamboo fibre (if using) and salt. Add the gel and the yeast water, then the oil, and work it smooth. Cover and rest 15 minutes.',
       'Divide the dough into pieces of about 290 g per pizza. On baking paper, press each out with oiled fingers to about 30 cm: thin in the middle, leaving a thicker 1.5–2 cm rim that you do not press down.',
       'Cover and proof somewhere warm for 60–90 minutes. Meanwhile preheat the oven to 250 °C for at least 45 minutes, with a stone or steel if you have one.',
-      'Dock the middle with a fork, not the rim, and par-bake without toppings for 6–8 minutes.',
+      'Dock the middle with a fork, not the rim, and par-bake without toppings for 2 minutes.',
       'Add the toppings and finish on the highest setting for 8–10 minutes, until the rim is golden.',
     ],
     pizza3: [

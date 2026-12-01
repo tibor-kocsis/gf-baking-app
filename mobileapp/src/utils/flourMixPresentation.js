@@ -26,9 +26,10 @@ export function noteText(note, t) {
 }
 
 export function bandText(formula, t) {
-  if (!formula.inBand) return t('flourMix.bandOutside');
+  const band = formula.bandLabel;
+  if (!formula.inBand) return t('flourMix.bandOutside', { band });
   const style = t(`flourMix.styles.${formula.style}`);
-  return t(formula.onStyleTarget ? 'flourMix.bandOnTarget' : 'flourMix.bandInside', { style });
+  return t(formula.onStyleTarget ? 'flourMix.bandOnTarget' : 'flourMix.bandInside', { style, band });
 }
 
 const percentOf = (share) => Math.round(share * 100);

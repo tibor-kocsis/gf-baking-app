@@ -6,3 +6,4 @@ export { calculateWaffleIngredients } from './waffles';
 export { calculatePancakeIngredients } from './pancakes';
 export { calculateCrepeIngredients } from './crepes';
 export { calculateCheeseStickIngredients, CHEESE_STICK_SPOON_UNITS } from './cheeseSticks';
+export { calculatePogacsaIngredients, POGACSA_UNITS } from './pogacsa';

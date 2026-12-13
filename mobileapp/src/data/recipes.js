@@ -7,6 +7,8 @@ import {
   calculateCrepeIngredients,
   calculateCheeseStickIngredients,
   CHEESE_STICK_SPOON_UNITS,
+  calculatePogacsaIngredients,
+  POGACSA_UNITS,
 } from '../utils/calculators';
 
 // The recipe catalog: the single source for the catalog screen, navigation and
@@ -87,6 +89,11 @@ const CHEESE_DRY = [
   'salt',
 ];
 const CHEESE_WET = ['margarine', 'cottageCheese', 'sourCream', 'gratedCheese'];
+
+// Pogácsa: the cheese stick dough with butter, plus the egg yolk and bamboo options.
+const POGACSA_DRY = [...CHEESE_DRY.slice(0, 4), 'bambooFiber', ...CHEESE_DRY.slice(4)];
+const POGACSA_WET = ['butter', 'cottageCheese', 'sourCream', 'gratedCheese', 'eggYolk', 'bambooWater'];
+const POGACSA_TOP = ['eggWash', 'meltedButter', 'toppingCheese'];
 
 const PIZZA_SUMMARY = [
   { labelKey: 'common.totalDough', key: 'totalWeight' },
@@ -359,6 +366,57 @@ export const recipes = [
       [['meltedMargarine', 'toppingCheese']],
       [[], 900],
       [[], 1020],
+      [[], 600]
+    ),
+  },
+  {
+    id: 'pogacsa',
+    type: 'scaled',
+    nameKey: 'recipes.pogacsa.name',
+    image: require('../../assets/recipes/pogacsa.jpg'),
+    descriptionKey: 'recipes.pogacsa.description',
+    unitLabelKey: 'recipes.pogacsa.unitLabel',
+    howManyKey: 'recipes.pogacsa.howMany',
+    instructionsKey: 'instructions.pogacsa',
+    stepTitlesKey: 'recipes.pogacsa.stepTitles',
+    notesKey: 'recipes.pogacsa.notes',
+    metaKey: 'recipes.pogacsa.meta',
+    ingredientNamesKey: 'recipes.pogacsa.ingredients',
+    units: POGACSA_UNITS,
+    initialValue: 2, // trays: the base recipe, 250 g cottage cheese
+    stepSize: 1,
+    calculate: (count, options) => calculatePogacsaIngredients(count, options),
+    options: [
+      {
+        key: 'egg',
+        default: true,
+        labelKey: 'recipes.pogacsa.eggLabel',
+        onHintKey: 'recipes.pogacsa.eggOnHint',
+        offHintKey: 'recipes.pogacsa.eggOffHint',
+      },
+      {
+        key: 'bamboo',
+        default: false,
+        labelKey: 'recipes.pogacsa.bambooLabel',
+        onHintKey: 'recipes.pogacsa.bambooOnHint',
+        offHintKey: 'recipes.pogacsa.bambooOffHint',
+      },
+    ],
+    // Without egg the top is brushed with butter, so the brushing step says so.
+    variantFor: ({ egg }) => (egg ? {} : { instructionsKey: 'instructions.pogacsaNoEgg' }),
+    ingredientGroups: [
+      { key: 'dough', titleKey: 'recipes.pogacsa.groups.dough', items: [...POGACSA_DRY, ...POGACSA_WET] },
+      { key: 'topping', titleKey: 'recipes.pogacsa.groups.topping', items: POGACSA_TOP },
+    ],
+    cookingSteps: steps(
+      [POGACSA_DRY],
+      [POGACSA_WET],
+      [[], 2700],
+      [],
+      [],
+      [POGACSA_TOP],
+      [[], 900],
+      [[], 1200],
       [[], 600]
     ),
   },
